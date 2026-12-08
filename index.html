@@ -171,15 +171,17 @@ const detectLang = () => {
 const LANGS = {
   pt: {
     welcomeHeadline: "Descobre o teu Score de Stress Oxidativo",
-    welcomeSubtitle: "8 perguntas rápidas sobre os teus hábitos e as tuas queixas.",
-    welcomeDisclaimer: "Gratuito · Confidencial · Em Português",
+    welcomeSubtitle: "Responde a 8 perguntas rápidas. No fim, vês o teu resultado e recebes o Protocolo BIO-OX grátis.",
+    welcomeSteps: ["Deixa os teus dados", "Responde às 8 perguntas", "Recebe o resultado e o protocolo grátis"],
+    welcomeDataReason: "Pedimos nome, idade e email para guardar o teu resultado e permitir ao Nuno responder-te.",
+    welcomeDisclaimer: "Gratuito · Confidencial · Menos de 2 minutos",
     nameLabel: "NOME",
     ageLabel: "IDADE",
     emailLabel: "EMAIL",
     namePlaceholder: "O teu nome...",
     agePlaceholder: "A tua idade...",
     emailPlaceholder: "O teu email...",
-    startBtn: "Continuar →",
+    startBtn: "Começar as 8 perguntas →",
     complaintsGreeting: (name) => `Olá, ${name}!`,
     complaintsTitle: "Com que problemas tens convivido?",
     complaintsSubtitle: "Podes seleccionar mais do que um.",
@@ -448,15 +450,17 @@ Exemplo de abordagem: "Percebo — e o acompanhamento médico especializado é e
   },
   en: {
     welcomeHeadline: "Find out your Oxidative Stress Score",
-    welcomeSubtitle: "8 quick questions about your habits and symptoms.",
-    welcomeDisclaimer: "Free · Confidential · In English",
+    welcomeSubtitle: "Answer 8 quick questions. At the end, you will see your result and receive the free BIO-OX Protocol.",
+    welcomeSteps: ["Leave your details", "Answer the 8 questions", "Receive your result and the free protocol"],
+    welcomeDataReason: "We ask for your name, age and email to save your result and allow Nuno to reply to you.",
+    welcomeDisclaimer: "Free · Confidential · Under 2 minutes",
     nameLabel: "NAME",
     ageLabel: "AGE",
     emailLabel: "EMAIL",
     namePlaceholder: "Your name...",
     agePlaceholder: "Your age...",
     emailPlaceholder: "Your email...",
-    startBtn: "Continue →",
+    startBtn: "Start the 8 questions →",
     complaintsGreeting: (name) => `Hello, ${name}!`,
     complaintsTitle: "Which problems have you been dealing with?",
     complaintsSubtitle: "You can select more than one.",
@@ -1150,6 +1154,15 @@ function CoachIA() {
               <p style={{ fontSize: "13px", color: "#6a8fae", margin: 0, lineHeight: 1.7, maxWidth: "270px" }}>
                 {L.welcomeSubtitle}
               </p>
+            </div>
+
+            <div style={{ width: "100%", maxWidth: "300px", display: "flex", flexDirection: "column", gap: "8px", textAlign: "left" }}>
+              {L.welcomeSteps.map((step, idx) => (
+                <div key={step} style={{ background: "#ffffff", border: `1px solid ${BRAND_MID}`, borderRadius: "10px", padding: "10px 12px", fontSize: "13px", color: BRAND_DARK }}>
+                  <strong>{idx + 1}.</strong> {step}
+                </div>
+              ))}
+              <p style={{ fontSize: "12px", color: "#6a8fae", lineHeight: 1.6, margin: "4px 0 0" }}>{L.welcomeDataReason}</p>
             </div>
 
             <div style={{ width: "100%", maxWidth: "300px", display: "flex", flexDirection: "column", gap: "12px" }}>
