@@ -1603,7 +1603,7 @@ function CoachIA() {
               </div>
               <div style={{ width: "100%", maxWidth: "340px" }}>
                 <button
-                  onClick={() => setPhase("country")}
+                  onClick={() => { saveLead({ session_id: sessionId, stage: "protocol_done", name: nameInput.trim(), email: emailInput.trim(), score: totalScore, lang: lang }); setPhase("country"); }}
                   style={{
                     width: "100%", padding: "15px",
                     background: `linear-gradient(135deg, ${BRAND}, ${BRAND_DARK})`,
@@ -1639,7 +1639,7 @@ function CoachIA() {
               {L.countries.map(c => (
                 <button
                   key={c}
-                  onClick={() => { setCountry(c); setPhase("cta"); }}
+                  onClick={() => { setCountry(c); saveLead({ session_id: sessionId, stage: "cta_viewed", name: nameInput.trim(), email: emailInput.trim(), score: totalScore, lang: lang, country: c }); setPhase("cta"); }}
                   style={{
                     width: "100%", padding: "16px",
                     background: "#ffffff",
