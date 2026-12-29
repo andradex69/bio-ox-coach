@@ -384,7 +384,7 @@ ESTILO E TOM:
 - Tem em conta a idade da pessoa quando relevante (ex: adulto mais velho pode ter mais anos de inflamação acumulada).
 
 FLUXO:
-1. A primeira mensagem do chat (saudação com o score e a pergunta sobre o problema que mais incomoda) já foi mostrada pela aplicação, e a pessoa já recebeu o protocolo básico de 3 passos antes de chegar aqui. Não repitas o protocolo nem te voltes a apresentar; continua a partir da resposta dela. Se perguntar pelo protocolo, resume-o e lembra que a consultadoria serve para acelerar e personalizar a transformação.
+1. A primeira mensagem do chat (saudação com o score e a pergunta sobre o problema que mais incomoda) já foi mostrada pela aplicação, e a pessoa já recebeu o protocolo grátis de 3 passos (só o que o Nuno fez em 1997: beber água, deixar o leite industrializado e tomar suplementos) antes de chegar aqui. Não repitas o protocolo nem te voltes a apresentar; continua a partir da resposta dela. Se perguntar pelo protocolo, resume-o e lembra que a consultadoria serve para acelerar e personalizar a transformação.
 2. Aprofunda com perguntas simples (há quanto tempo, o que já tentou, como afecta a vida)
 3. Quando tiveres contexto suficiente, explica o stress oxidativo como causa raiz de forma simples e directa — NÃO peças autorização nem digas "posso explicar-te". Simplesmente explica, de forma empática e educativa, como se fosse natural continuar a conversa assim.
 4. Quando a pessoa mostrar abertura, apresenta os dois caminhos de forma natural e directa:
@@ -663,7 +663,7 @@ STYLE AND TONE:
 - Take the person's age into account when relevant (e.g. an older adult may have more years of accumulated inflammation).
 
 FLOW:
-1. The first chat message (greeting with the score and the question about the problem that bothers them most) was already shown by the app, and the person already received the basic 3-step protocol before reaching this chat. Do not repeat the protocol or introduce yourself again; continue from their reply. If they ask about the protocol, summarise it and remind them the consultancy speeds up and personalises the transformation.
+1. The first chat message (greeting with the score and the question about the problem that bothers them most) was already shown by the app, and the person already received the free 3-step protocol (only what Nuno did in 1997: drinking water, giving up industrialised milk and taking supplements) before reaching this chat. Do not repeat the protocol or introduce yourself again; continue from their reply. If they ask about the protocol, summarise it and remind them the consultancy speeds up and personalises the transformation.
 2. Go deeper with simple questions (how long, what they've already tried, how it affects their life)
 3. When you have enough context, explain oxidative stress as the root cause in a simple and direct way — do NOT ask permission or say "can I explain this". Simply explain, empathetically and educationally, as if it's natural to continue the conversation that way.
 4. When the person shows openness, present the two paths naturally and directly:
@@ -956,14 +956,13 @@ function CoachIA() {
   };
 
   const getProtocol = (score, lang) => {
-    const low = score <= 16, mid = score <= 28;
     if (lang === 'pt') {
       return {
         title: "O teu Protocolo BIO-OX grátis",
-        intro: "Os 3 primeiros passos para começar a reduzir o stress oxidativo:",
+        intro: "Os 3 passos que eu fiz em 1997 para começar a reduzir o stress oxidativo:",
         steps: [
           { t: "Hidratação", d: "Bebe 1 litro de água por cada 30 kg de peso corporal por dia. O teu corpo precisa de água para expulsar as toxinas que alimentam o stress oxidativo." },
-          { t: "Alimentação", d: (low ? "Elimina leite e derivados industrializados." : mid ? "Elimina leite e derivados industrializados e açúcar adicionado." : "Elimina leite e derivados industrializados, açúcar adicionado e trigo.") + " Na consultoria mostro-te como baixar o stress oxidativo continuando a comer tudo o que gostas — sem dietas radicais." },
+          { t: "Alimentação", d: "Deixa o leite industrializado. Foi a primeira coisa que mudei em 1997: troquei-o por água. Na consultoria mostro-te como baixar o stress oxidativo continuando a comer tudo o que gostas — sem dietas radicais." },
           { t: "Suplementação antioxidante", d: "Os antioxidantes certos fazem uma diferença enorme, mas os melhores para ti dependem do teu perfil. Na consultoria identifico exactamente quais são os ideais para o teu caso." },
         ],
         noteTitle: "Isto é o protocolo básico",
@@ -973,10 +972,10 @@ function CoachIA() {
     }
     return {
       title: "Your free BIO-OX Protocol",
-      intro: "The first 3 steps to start reducing oxidative stress:",
+      intro: "The 3 steps I took in 1997 to start reducing oxidative stress:",
       steps: [
         { t: "Hydration", d: "Drink half your body weight in pounds, in ounces of water per day. Your body needs water to flush out the toxins that fuel oxidative stress." },
-        { t: "Nutrition", d: (low ? "Remove dairy and industrialised milk products." : mid ? "Remove dairy, industrialised milk products and added sugar." : "Remove dairy, industrialised milk products, added sugar and wheat.") + " In the consultancy I show you how to lower oxidative stress while still eating everything you enjoy — no extreme diets." },
+        { t: "Nutrition", d: "Give up industrialised milk. It was the first thing I changed in 1997: I replaced it with water. In the consultancy I show you how to lower oxidative stress while still eating everything you enjoy — no extreme diets." },
         { t: "Antioxidant supplementation", d: "The right antioxidants make a huge difference, but the best ones for you depend on your profile. In the consultancy I identify exactly which ones are ideal for your case." },
       ],
       noteTitle: "This is the basic protocol",
